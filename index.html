@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Habi — Roots &amp; Riot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=block"
+      rel="stylesheet"
+    />
+    <style>
+      @font-face {
+        font-family: 'Pixelify Sans';
+        src: url('./assets/fonts/PixelifySans-VariableFont_wght.ttf') format('truetype');
+        font-display: block;
+        font-weight: 400;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: 'StardewValley';
+        src: url('./assets/fonts/stardew_valley.ttf') format('truetype');
+        font-display: block;
+        font-weight: 400;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <div id="game-container"></div>
+      <div id="ui">
+        <header id="hud">
+          <div class="panel">
+            <p id="place-label" class="eyebrow">Little pup · Barangay Malaya</p>
+            <p id="quest-line"></p>
+            <ul id="request-row" hidden></ul>
+            <p id="treat-count">Treats 0/4</p>
+          </div>
+          <div id="map-wrap">
+            <div id="map-compass">
+              <span class="compass-mark compass-n" aria-hidden="true">N</span>
+              <span class="compass-mark compass-e" aria-hidden="true">E</span>
+              <span class="compass-mark compass-s" aria-hidden="true">S</span>
+              <span class="compass-mark compass-w" aria-hidden="true">W</span>
+              <canvas id="minimap" width="112" height="112" aria-label="Map of Barangay Malaya, north at the top"></canvas>
+            </div>
+            <p id="time-label">MORNING</p>
+          </div>
+          <div class="hud-side">
+            <div class="counts">
+              <span id="bayong-count">Bayong 0</span>
+              <span id="memory-count">Memories 0/4</span>
+            </div>
+            <div id="needs">
+              <p class="need"><span>Hunger</span><span class="bar"><i id="hunger-fill"></i></span></p>
+              <p class="need"><span>Tiredness</span><span class="bar"><i id="tired-fill"></i></span></p>
+              <p class="need"><span>Life</span><span class="bar"><i id="life-fill"></i></span></p>
+            </div>
+          </div>
+        </header>
+
+        <div id="hotbar" hidden></div>
+        <p id="controls"><kbd>WASD</kbd> move <kbd>E</kbd> talk / gather <kbd>I</kbd> bag <kbd>C</kbd> craft <kbd>Esc</kbd> close</p>
+        <p id="toast" class="panel" hidden></p>
+        <p id="prompt" class="panel" hidden><kbd>E</kbd> <span id="prompt-label"></span></p>
+
+        <section id="dialogue" class="panel" hidden aria-live="polite">
+          <div class="dialogue-who">
+            <canvas id="dialogue-portrait" class="portrait" width="16" height="16"></canvas>
+            <div>
+              <h2 id="dialogue-name"></h2>
+              <p id="dialogue-role"></p>
+            </div>
+          </div>
+          <p id="dialogue-text"></p>
+          <p class="continue-hint"><kbd>E</kbd> or <kbd>Space</kbd> <span id="dialogue-progress"></span></p>
+        </section>
+
+        <section id="inventory" class="panel modal" hidden>
+          <div class="modal-head">
+            <h2>Bayong</h2>
+            <button id="inventory-close" type="button">Close</button>
+          </div>
+          <p id="inventory-empty" class="note">
+            Your bayong is empty. The pieces for the four crafts are still out in the barangay.
+          </p>
+          <ul id="inventory-list"></ul>
+        </section>
+
+        <section id="crafting" class="panel modal" hidden>
+          <div class="modal-head">
+            <h2>Crafting</h2>
+            <button id="crafting-close" type="button">Close</button>
+          </div>
+          <p class="note">Place pieces on the grid to match a blueprint. Each finished piece brings a little of the afternoon back.</p>
+          <div id="crafting-list"></div>
+        </section>
+
+        <section id="memory" class="panel modal" hidden>
+          <p class="eyebrow">Memory</p>
+          <h2 id="memory-title"></h2>
+          <p id="memory-text"></p>
+          <div class="modal-actions">
+            <button id="memory-next" type="button">Continue</button>
+          </div>
+        </section>
+
+        <section id="ending" hidden>
+          <div class="panel">
+            <p class="eyebrow">Roots &amp; Riot</p>
+            <h2 id="ending-title"></h2>
+            <p id="ending-text"></p>
+            <div class="modal-actions">
+              <button id="ending-restart" type="button">Play Again</button>
+              <button id="ending-title-button" type="button">Return to Title</button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <button id="mute-toggle" type="button" aria-pressed="false">Sound</button>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
